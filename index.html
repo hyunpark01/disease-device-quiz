@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>질병과 의료기기 기말 예상문제 35문항</title>
+<style>
+  :root{
+    --navy:#1f3864; --navy2:#2e5490; --red:#c00000; --gold:#bf9000;
+    --bg:#f3f6fa; --card:#ffffff; --line:#dbe2ee; --txt:#1b2330; --muted:#6b7787;
+    --green:#1f7a45; --greenbg:#eaf6ee; --redbg:#fdecec; --bluebg:#eef3fb;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    background:var(--bg); color:var(--txt); line-height:1.55; -webkit-text-size-adjust:100%;
+    padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  }
+  header{background:linear-gradient(135deg,#1f3864,#2e5490);color:#fff;padding:14px 14px 12px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(20,30,60,.18)}
+  .hinner{max-width:680px;margin:0 auto}
+  .htop{display:flex;align-items:flex-start;gap:10px}
+  .htitle{font-size:15px;font-weight:800;letter-spacing:-.3px;line-height:1.25}
+  .hsub{font-size:11px;opacity:.85;margin-top:3px}
+  .resetBtn{margin-left:auto;flex:0 0 auto;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:8px;font-size:11px;padding:7px 9px;font-family:inherit;cursor:pointer}
+  .bar{height:5px;background:rgba(255,255,255,.22);border-radius:99px;margin-top:10px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:#ffd166;border-radius:99px;transition:width .25s}
+  .stats{display:flex;gap:12px;font-size:11px;margin-top:7px;flex-wrap:wrap}
+  .stats b{font-size:12px}
+  .wrap{max-width:680px;margin:0 auto;padding:0 14px}
+
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  @media (min-width:700px){.chips{flex-wrap:wrap;overflow:visible;justify-content:center}}
+  .chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#41506b;border-radius:99px;padding:7px 12px;font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+  .chip.starOn{background:#8a6d00;border-color:#8a6d00;color:#fff;font-weight:700}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 15px;box-shadow:0 1px 3px rgba(28,40,64,.05);margin-top:12px}
+  .qmeta{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-bottom:9px;flex-wrap:wrap}
+  .pill{background:#eef2f9;color:#33507d;border-radius:99px;padding:3px 8px;font-weight:700}
+  .star{color:var(--gold);font-weight:800}
+  .qtext{font-size:16px;font-weight:700;line-height:1.45;letter-spacing:-.2px;margin:2px 0 13px}
+
+  .opt{display:flex;gap:10px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:8px;font-family:inherit;font-size:13.5px;line-height:1.45;color:var(--txt);cursor:pointer;transition:background .15s,border-color .15s}
+  .opt .num{flex:0 0 auto;font-weight:800;color:var(--navy2);width:16px}
+  .opt:active{background:#f6f9fd}
+  .opt.correct{background:var(--greenbg);border-color:#8ccfa4}
+  .opt.correct .num{color:var(--green)}
+  .opt.wrong{background:var(--redbg);border-color:#f0b4b4}
+  .opt.wrong .num{color:var(--red)}
+  .opt.dim{opacity:.55}
+  .opt[disabled]{cursor:default}
+
+  .hintrow{margin:4px 0 10px}
+  .hintBtn{background:#fff8e6;border:1px solid #e8c79a;color:#8a4b00;border-radius:9px;font-size:12px;padding:7px 11px;font-family:inherit;cursor:pointer}
+  .hintbox{background:#fff8e6;border:1px solid #e8c79a;border-left:3px solid #c55a11;border-radius:9px;padding:9px 11px;font-size:12.5px;color:#6b3c00;margin-top:8px}
+
+  .exp{display:none;border-radius:11px;padding:0 13px;margin-top:6px;font-size:12.8px}
+  .exp.show{display:block;padding:11px 13px}
+  .exp.ok{background:var(--greenbg);border:1px solid #b9dfc6}
+  .exp.no{background:var(--redbg);border:1px solid #f2c2c2}
+  .exp .t{font-weight:800;font-size:13px;margin-bottom:6px}
+  .exp.ok .t{color:var(--green)} .exp.no .t{color:var(--red)}
+  .step{margin:7px 0 0;padding-left:2px}
+  .step .k{display:inline-block;font-weight:800;font-size:11px;color:#2e5490;background:#e8eefb;border-radius:6px;padding:1px 6px;margin-right:5px}
+  .step .k.warn{color:#8a4b00;background:#fbeedb}
+  .src{margin-top:9px;font-size:11px;color:var(--muted)}
+
+  .navrow{display:flex;gap:8px;margin-top:12px}
+  .btn{flex:1;background:var(--navy);color:#fff;border:0;border-radius:11px;padding:12px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .btn.wide{width:100%}
+
+  .done{text-align:center;padding:22px 16px}
+  .done .big{font-size:38px;font-weight:800;color:var(--navy);letter-spacing:-1px}
+  .done .msg{font-size:13.5px;color:#38455a;margin-top:8px;line-height:1.6}
+  .done .btns{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#1f3864;color:#fff;font-size:12.5px;padding:9px 15px;border-radius:99px;opacity:0;pointer-events:none;transition:.2s;z-index:50}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .foot{max-width:680px;margin:18px auto 0;padding:0 14px;font-size:11px;color:var(--muted);line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <div class="hinner">
+    <div class="htop">
+      <div>
+        <div class="htitle">질병과 의료기기 · 기말 예상문제</div>
+        <div class="hsub">뇌졸중 1·2 + 암 1~6부(5-1·5-2 포함) · 5지선다 35문항</div>
+      </div>
+      <button class="resetBtn" id="resetBtn" type="button">기록 지우기</button>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div class="stats">
+      <span>푼 문항 <b id="statDone">0</b>/<b id="statTotal">0</b></span>
+      <span>정답 <b id="statRight">0</b></span>
+      <span>오답 <b id="statWrong">0</b></span>
+      <span>정답률 <b id="statRate">-</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="chips" id="chips"></div>
+  <div id="app"></div>
+</div>
+<div class="foot">근거는 요약본 「질병과 의료기기 기말 시험대비 요약본」(76쪽, 12.10 · 5부-2 반영판)과 교안 쪽수입니다. 틀린 문항은 ‘틀린 문제만’으로 다시 푸세요.</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const UNITS = [
+  {id:'all', name:'전체'},
+  {id:'s1', name:'뇌졸중 ① 병태'},
+  {id:'s2', name:'뇌졸중 ② 진단·치료'},
+  {id:'c1', name:'암 1부 원인'},
+  {id:'c2', name:'암 2부 면역'},
+  {id:'c3', name:'암 3부 항암'},
+  {id:'c4', name:'암 4부 반란'},
+  {id:'c5', name:'암 5부 영상'},
+  {id:'c51', name:'암 5-1 수술기기'},
+  {id:'c52', name:'암 5-2 비수술기기'},
+  {id:'c6', name:'암 6부 최신'}
+];
+
+const QUESTIONS = [
+/* ---------------- 뇌졸중 ① (3) ---------------- */
+{id:'s1-1', u:'s1', s:true,
+ q:'우리나라 뇌졸중 통계에 대한 설명으로 옳은 것은?',
+ o:['허혈성 24%, 출혈성 76%이다',
+    '허혈성 76%, 출혈성 24%이며 입원 사망률은 출혈성이 더 높다',
+    '허혈성과 출혈성의 발생 비율은 거의 같다',
+    '출혈성은 24%이고 사망률은 허혈성보다 낮다',
+    '허혈성 76%로 가장 흔하고 사망률도 가장 높다'],
+ a:1, h:'흔한 것과 위험한 것은 서로 다르다. 사망률 숫자를 떠올려 보세요.',
+ e:['허혈 76 : 출혈 24, 입원 사망률은 허혈 5.4% : 출혈 18% — 흔한 것은 막힘, 위험한 것은 터짐.',
+    '숫자를 뒤집거나 사망률 방향을 바꾼 선지가 전부 오답.'],
+ src:'뇌졸중 1 p.6'},
+
+{id:'s1-2', u:'s1', s:false,
+ q:'혈전(thrombus)·색전(embolus)과 그 제거 기구의 연결로 옳은 것은?',
+ o:['심장의 적색혈전(적혈구·엉성)은 스텐트 리트리버로 긁어낸다',
+    '동맥의 백색혈전(혈소판·단단)은 흡인으로 빨아들인다',
+    '심장의 적색혈전은 흡인으로 빨아들이며 스텐트보다 혈관 손상이 적다',
+    '혈전과 색전은 모두 다른 곳에서 이동해 온 마개다',
+    '색전은 그 자리에서 생긴 응고물이다'],
+ a:2, h:'딱딱하면 잡아서, 부드러우면 빨아서.',
+ e:['심장 혈전은 적혈구 주성분의 적색혈전이라 엉성하고 부서지기 쉬워 흡인이 적합하고 혈관 손상이 적다.',
+    '동맥의 백색혈전은 혈소판 주성분의 단단한 혈전 → 스텐트 리트리버. 혈전=그 자리, 색전=이동해 온 마개.'],
+ src:'뇌졸중 1 p.14, p.21~26 · 뇌졸중 2 p.19~22'},
+
+{id:'s1-3', u:'s1', s:true,
+ q:'지주막하출혈(SAH)에 대한 설명으로 옳지 않은 것은?',
+ o:['원인의 70~85%가 동맥류 파열이다',
+    '피는 뇌실질 안이 아니라 지주막 아래 공간으로 퍼진다',
+    '혈액분해산물이 혈관연축을 일으켜 2차 허혈을 만든다',
+    '출혈 후 혈관은 이완되어 뇌혈류가 증가한다',
+    '심한 뇌압 상승으로 뇌탈출(herniation)이 올 수 있다'],
+ a:3, h:'합병증의 이름이 ‘혈관연축(수축)’입니다.',
+ e:['혈액분해산물이 혈관을 수축시켜 혈관연축 → 2차 허혈. “이완된다”가 정확히 뒤집힌 선지.',
+    'SAH는 지주막 아래 9%, ICH는 실질 내 15%라는 위치 구분도 함께 기억.'],
+ src:'뇌졸중 1 p.44, p.47'},
+
+/* ---------------- 뇌졸중 ② (4) ---------------- */
+{id:'s2-1', u:'s2', s:true,
+ q:'두부 CT에서 급성 출혈이 고밀도(흰색)로 보이는 이유로 가장 옳은 것은?',
+ o:['혈관 밖으로 나온 피의 헤모글로빈이 농축되고 철분이 X선을 잘 막기 때문',
+    '출혈 부위의 수분이 늘어 밀도가 높아지기 때문',
+    '혈관 안에 조영제가 남아 있기 때문',
+    '출혈로 세포가 부어 부종이 생겼기 때문',
+    '혈류가 빨라져 신호가 커지기 때문'],
+ a:0, h:'금속 성분이 X선을 막는다는 점을 생각해 보세요.',
+ e:['고인 피는 헤모글로빈이 빽빽해지고 수분이 빠져 농도가 진해지며, 헤모글로빈의 철분이 X선을 차단해 고밀도가 된다.',
+    '부종은 오히려 저밀도로 보인다. CT의 1차 목적은 경색 발견이 아니라 출혈 배제.'],
+ src:'뇌졸중 2 p.3~4'},
+
+{id:'s2-2', u:'s2', s:false,
+ q:'DWI에서 급성 뇌경색이 밝게 보이는 과정의 순서로 옳은 것은?',
+ o:['ATP 증가 → Na/K 펌프 항진 → 물 배출 → 확산 증가',
+    'ATP 고갈 → Na/K 펌프 정지 → Na 유입과 삼투압 → 물이 세포에 갇힘 → 확산 제한',
+    '혈류 증가 → 혈관 확장 → 단백질 누출 → 부종',
+    '산소 증가 → 활성산소 생성 → 세포막 파괴',
+    'Na 배출 증가 → 세포 수축 → 확산 항진'],
+ a:1, h:'펌프가 멈추면 물이 어디로 갈까요.',
+ e:['허혈로 ATP가 멈추면 Na/K 펌프가 정지하고 Na가 유입, 삼투압으로 물이 따라 들어와 확산이 제한된다 → 수분 이내 밝은 고신호.',
+    '이 때문에 DWI가 “즉각적 센서”, FLAIR은 4.5시간 이후에 반응하는 “뒷북 센서”.'],
+ src:'뇌졸중 2 p.5'},
+
+{id:'s2-3', u:'s2', s:true,
+ q:'MRI FLAIR에 대한 설명으로 옳은 것은?',
+ o:['급성 병변을 수분 만에 보여준다',
+    '맑은 뇌척수액이 고인 만성 열공도 하얗게 보인다',
+    '4.5시간 이후의 혼탁한 물·백질 손상이 하얗게 보이고, 만성 열공은 검게 보인다',
+    '뇌혈관의 협착과 동맥류를 직접 본다',
+    '출혈을 고밀도로 보여주는 1차 검사다'],
+ a:2, h:'맑은 물의 신호를 0으로 만든다.',
+ e:['FLAIR은 맑은 물 신호를 억제하므로 만성 열공(CSF)은 검게, 세포 찌꺼기로 혼탁해진 물만 하얗게 보인다.',
+    'DWI는 밝은데 FLAIR가 어두운 mismatch면 발생 4.5시간 이내로 추정. 혈관은 CTA/MRA.'],
+ src:'뇌졸중 2 p.7~10'},
+
+{id:'s2-4', u:'s2', s:false,
+ q:'코일 색전술과 클립 결찰술의 비교로 옳은 것은?',
+ o:['코일은 동맥류 밖에서 목을 집고, 클립은 꽈리 안에 채운다',
+    '코일은 백금으로 꽈리 안에 채우고, 클립은 티타늄으로 밖에서 목을 집는다',
+    '클립은 티타늄이라 MRI 검사가 금기다',
+    '코일은 파열 후에만, 클립은 파열 전에만 쓴다',
+    '둘 다 혈류전환 스텐트의 한 종류다'],
+ a:1, h:'안과 밖, 그리고 금속의 자성 여부.',
+ e:['코일=꽈리 안(백금·전기 탈착·X선 불투과), 클립=밖에서 목 결찰(티타늄 합금·비자성이라 MRI 안전).',
+    '혈류전환 스텐트는 비파열성 동맥류의 세 번째 선제 옵션.'],
+ src:'뇌졸중 2 p.23~25'},
+
+/* ---------------- 암 1부 (4) ---------------- */
+{id:'c1-1', u:'c1', s:true,
+ q:'악성종양과 양성종양을 가르는 기준으로 옳은 것은?',
+ o:['덩어리의 크기', '세포 분열 속도', '침윤과 전이 두 가지', '포도당 소비량', '혈관신생 정도'],
+ a:2, h:'교수님이 “Marking 하세요”라고 한 두 단어.',
+ e:['악성의 정의는 침윤(그 자리에서 파고듦)과 전이(다른 곳으로 이동해 자람) 두 가지. 둘 다 없으면 양성이라 제거하면 끝.',
+    '비대·증식·포도당 과소비·변이는 암세포의 특징이지 악성의 정의가 아니다.'],
+ src:'암 1부 p.5~7 · 대본 30:10'},
+
+{id:'c1-2', u:'c1', s:false,
+ q:'영상에서 암을 1cm 이상일 때 판정하는 이유로 가장 옳은 것은?',
+ o:['1cm가 되어야 혈관이 생기기 때문',
+    '영상의 해상도와 신호대잡음비(SNR) 한계 때문',
+    '1cm 이하에서는 전이가 생기지 않기 때문',
+    '1cm가 되어야 PET에만 잡히기 때문',
+    '1cm가 되어야 암세포 수가 10개를 넘기 때문'],
+ a:1, h:'노이즈와 신호의 비율을 생각해 보세요.',
+ e:['1cm보다 작으면 노이즈에 비해 신호가 충분히 크지 않아 검출되지 않는다 — 해상도와 SNR.',
+    '그 1cm가 되기까지 5~10년이 걸린다(성장 5단계).'],
+ src:'암 1부 p.8 · 대본 14:39'},
+
+{id:'c1-3', u:'c1', s:true,
+ q:'암 공격에 관여하는 면역세포에 대한 설명으로 옳은 것은?',
+ o:['B세포가 암 공격의 주역이다',
+    'NK세포는 MHC-I에 제시된 단백질 조각을 정밀 검사한다',
+    'T세포가 주역이며, MHC를 숨긴 암세포는 NK세포가 즉시 공격한다',
+    '대식세포는 암세포를 잘 잡아 성장을 막는다',
+    '호중구가 암세포 1차 방어를 담당한다'],
+ a:2, h:'정밀 검사는 T, 있냐 없냐만 보는 것은 NK.',
+ e:['T는 MHC-I의 단백질 조각을 정밀 검사해 변이까지 찾고, MHC가 없으면 판단하지 못한다 → 그때 NK가 유무만 보고 즉시 공격.',
+    'B는 항체(화살) 살포, 대식세포는 암 신호에 속아 성장을 돕기도 하고, 호중구는 세균 담당.'],
+ src:'암 1부 p.10~14 · 대본 37:58'},
+
+{id:'c1-4', u:'c1', s:false,
+ q:'만성 스트레스가 암을 돕는 경로로 옳지 않은 것은?',
+ o:['코르티솔이 T·NK세포의 증식과 활성을 방해한다',
+    '교감 신경전달물질이 암세포 수용체에 결합해 분열과 혈관신생을 촉진한다',
+    '조직을 뚫는 효소를 활성화해 전이를 돕는다',
+    '만성 염증으로 추가 변이를 유도해 치료 저항성을 만든다',
+    '부교감신경이 항진되어 면역이 과활성화된다'],
+ a:4, h:'스트레스에서 활성화되는 쪽은 교감입니다.',
+ e:['스트레스는 교감신경(FF) 활성화 방향이고, 만성 스트레스는 장기적 면역반응을 억제한다.',
+    '4경로=면역감시 억제·성장 촉진·전이·변이. 급성은 오히려 도움, 만성(3개월↑)이 문제.'],
+ src:'암 1부 p.17~31'},
+
+/* ---------------- 암 2부 (3) ---------------- */
+{id:'c2-1', u:'c2', s:true,
+ q:'흉선에서 일어나는 선택(selection)에 대한 설명으로 옳은 것은?',
+ o:['positive selection은 수질, negative selection은 피질에서 일어난다',
+    'positive는 피질에서 자기 MHC 인식 능력을, negative는 수질에서 자기항원 과반응을 검사한다',
+    'negative selection은 MHC 인식 능력을 검사한다',
+    'positive selection 능력은 B세포만 가지고 있다',
+    '두 선택을 통과하는 세포는 50% 이상이다'],
+ a:1, h:'피질은 “인식할 수 있나”, 수질은 “나를 공격하나”.',
+ e:['positive=피질(자기 MHC 인식), negative=수질(자기항원 과반응 제거).',
+    '흉선 생존율은 2~5%. positive 능력은 T세포만 가진다.'],
+ src:'암 2부 p.3~4'},
+
+{id:'c2-2', u:'c2', s:false,
+ q:'2차 림프기관과 담당 항원의 연결로 옳은 것은?',
+ o:['편도 — 혈액 / 지라 — 조직 / 림프절 — 입·코',
+    '편도 — 입·코 / 지라 — 혈액 / 림프절 — 조직',
+    '편도 — 조직 / 지라 — 입·코 / 림프절 — 혈액',
+    '편도 — 혈액 / 지라 — 입·코 / 림프절 — 조직',
+    '셋 다 혈액의 항원만 담당한다'],
+ a:1, h:'지라는 “혈액 필터”가 기준점.',
+ e:['편도=입·코(호흡기·소화기 입구), 지라=혈액, 림프절=조직(림프액).',
+    '1차 기관은 골수·흉선(교육), 2차 기관은 실전 무대.'],
+ src:'암 2부 p.5~6'},
+
+{id:'c2-3', u:'c2', s:false,
+ q:'퍼포린(perforin)과 그랜자임(granzyme)의 역할로 옳은 것은?',
+ o:['퍼포린이 자살을 유도하고 그랜자임이 구멍을 뚫는다',
+    '퍼포린이 표적 세포막에 구멍을 뚫고, 그랜자임이 들어가 자살(apoptosis)을 유도한다',
+    '둘 다 항체를 분비한다',
+    '퍼포린은 NK에만, 그랜자임은 T에만 있다',
+    '그랜자임이 세포막을 융합시켜 세포를 삼킨다'],
+ a:1, h:'perforare는 “뚫다”입니다.',
+ e:['perforin=구멍(pore), granzyme=과립 속 효소로 자살 유도. 순서는 퍼포린 → 그랜자임.',
+    'NK(학습 없이)와 T(학습)의 살해 도구는 거의 동일하다.'],
+ src:'암 2부 p.11'},
+
+/* ---------------- 암 3부 (4) ---------------- */
+{id:'c3-1', u:'c3', s:true,
+ q:'5-FU와 백금계 항암제의 작용을 비교한 것으로 옳은 것은?',
+ o:['5-FU는 DNA에 사슬내 가교를 만든다',
+    '5-FU는 티민 재료를 소진시키고, 백금계는 DNA 구아닌 사이에 가교를 만든다',
+    '백금계는 경구약이고 5-FU는 정맥 주사만 가능하다',
+    '5-FU는 복제만, 백금계는 전사만 막는다',
+    '둘 다 같은 효소를 억제한다'],
+ a:1, h:'재료 소진 vs 걸쇠.',
+ e:['5-FU는 우라실 5번 탄소의 H를 F로 바꿔 티민 합성을 방해(재료 소진), 백금은 구아닌 두 개에 결합해 나선을 휘게 만든다(걸쇠).',
+    '경구약은 5-FU 전구약물인 젤로다(캐파시타빈). 가교는 복제와 전사를 모두 막아 신경 단백질이 고갈된다.'],
+ src:'암 3부 p.5~10 · 대본 3:27'},
+
+{id:'c3-2', u:'c3', s:true,
+ q:'1세대 항암제의 부작용에 대한 설명으로 옳지 않은 것은?',
+ o:['모낭세포 손상으로 탈모가 생긴다',
+    '점막세포 손상으로 구내염과 설사가 생긴다',
+    '골수세포 손상으로 호중구 감소증이 생긴다',
+    '말초신경병증은 분열이 빠른 신경세포가 활발히 분열해서 생긴다',
+    '수족증후군은 각질형성세포 손상과 관련된다'],
+ a:3, h:'신경세포는 분열하지 않습니다. 그런데 왜 상할까요.',
+ e:['말초신경은 분열하지 않는다. 백금 가교가 평생 남아 단백질 공급이 끊기며 생기는 예외적 부작용이고 회복이 어렵다.',
+    '나머지 4계통은 분열이 빠른 정상세포가 함께 맞아서 생긴다.'],
+ src:'암 3부 p.8~11'},
+
+{id:'c3-3', u:'c3', s:true,
+ q:'PD-1·PD-L1·CTLA-4와 약물의 연결로 옳은 것은?',
+ o:['PD-1은 암세포의 손, PD-L1은 T세포의 스위치이며 PD-1 차단제는 티쎈트릭이다',
+    'PD-1은 T세포의 스위치, PD-L1은 암세포의 손이며 PD-1 차단제는 키트루다·옵디보이다',
+    'CTLA-4의 리간드는 PD-L1이다',
+    'PD-L1 차단제는 키트루다·옵디보이다',
+    '면역항암제는 표적이 변이하면 내성이 생긴다'],
+ a:1, h:'스위치(T)와 손(암)을 먼저 정하세요.',
+ e:['PD-1=스위치(T세포), PD-L1=손(암세포). PD-1 차단=키트루다·옵디보, PD-L1 차단=티쎈트릭·바벤시오·임핀지, CTLA-4 리간드=CD80/86.',
+    '면역항암제는 표적이 아니라 T를 쓰므로 내성이 거의 없다(대신 자가면역 위험).'],
+ src:'암 3부 p.16~20'},
+
+{id:'c3-4', u:'c3', s:false,
+ q:'병기에 대한 설명으로 옳은 것은?',
+ o:['2기는 원격전이가 있는 단계다',
+    '1기와 2기의 경계는 림프절 전이 유무다',
+    '0기는 림프절 전이가 있는 제자리암이다',
+    '4기는 같은 장기 안에서 국소적으로 진행한 단계다',
+    'TNM의 M은 림프절 전이 개수를 뜻한다'],
+ a:1, h:'원격전이는 마지막 단계입니다.',
+ e:['1기=림프절 전이 없음, 2기=작은 림프절 전이 또는 더 큰 종양 → 경계는 림프절.',
+    '0기=제자리암(CIS), 4기=원격전이(M1). M=원격전이, N=림프절.'],
+ src:'암 3부 p.15, p.24~25'},
+
+/* ---------------- 암 4부 (3) ---------------- */
+{id:'c4-1', u:'c4', s:true,
+ q:'공생계약 4조항에 대한 설명으로 옳은 것은?',
+ o:['미토콘드리아가 핵 DNA의 99%를 소유한다',
+    '자살권은 핵이 가지고 있다',
+    '핵이 미토콘드리아 DNA의 99%를 소유하고, 자살권은 미토콘드리아가 가진다',
+    '미토콘드리아는 산소대사 관련 DNA 전체를 보유한다',
+    '미토콘드리아는 스스로 분열할 수 없다'],
+ a:2, h:'“여차하면 같이 죽자”가 누구의 권리인가요.',
+ e:['① 핵이 mtDNA 99% 소유 ② 미토는 산소대사 1%(mtDNA)만 ③ 자가복제권 ④ 자살권은 미토콘드리아.',
+    '분열에 필요한 단백질은 핵 DNA가 공급한다.'],
+ src:'암 4부 p.5 · 대본 1:21'},
+
+{id:'c4-2', u:'c4', s:false,
+ q:'미토콘드리아 손상이 암으로 이어지는 과정으로 옳은 것은?',
+ o:['산소대사가 항진되어 ATP가 30~32개로 늘어난다',
+    '발효로 회귀해 ATP가 2개로 줄고 포도당을 폭식하며 젖산으로 주변을 산성화한다',
+    '핵 DNA가 미토콘드리아로 99% 이동한다',
+    'p53이 활성화되어 자살이 촉진된다',
+    '세포가 유한 수명을 포기하고 불멸이 된다'],
+ a:1, h:'ATP 2개 vs 30~32개.',
+ e:['계약 파기 → 발효 회귀(2 ATP vs 30~32) → 포도당 폭식 → 젖산·산성화 → 면역 억제, 거주이동 자유 회복으로 침투·전이.',
+    'p53은 “이상”일 때 반란이 일어난다(정상이면 자살 프로그램).'],
+ src:'암 4부 p.8~11'},
+
+{id:'c4-3', u:'c4', s:false,
+ q:'EMT·MET와 분화도에 대한 설명으로 옳은 것은?',
+ o:['EMT는 정착, MET는 이동이다',
+    'EMT로 이동성을 얻어 전이하고, 도착 후 MET로 상피로 돌아와 정착한다',
+    '분화도가 높을수록 악성도가 높다',
+    '암줄기세포는 분화도가 높아 면역회피가 강하다',
+    'EMT는 면역을 활성화한다'],
+ a:1, h:'E→M은 이동, M→E는 정착.',
+ e:['상피(E)→중간엽(M)=이동·침윤, 도착 후 중간엽→상피(MET)=정착.',
+    '분화도가 낮다=미분화=악성·면역회피 강함.'],
+ src:'암 4부 p.12~15'},
+
+/* ---------------- 암 5부 (4) ---------------- */
+{id:'c5-1', u:'c5', s:true,
+ q:'네 영상이 보는 물리량의 연결로 옳은 것은?',
+ o:['CT=수소, MRI=밀도, PET=경계면 반사, 초음파=포도당',
+    'CT=밀도, MRI=수소(물), PET=포도당 대사, 초음파=경계면 반사',
+    'CT=포도당, MRI=경계면, PET=밀도, 초음파=수소',
+    'CT=경계면, MRI=포도당, PET=수소, 초음파=밀도',
+    '네 영상 모두 밀도만 본다'],
+ a:1, h:'MRI는 사실상 “물의 사진”입니다.',
+ e:['같은 “하얀 점”이라도 이유가 다르다 — 밀도/수소/포도당 대사/경계면 반사.',
+    '이 네 칸이 5부 전체의 뼈대.'],
+ src:'암 5부 p.2~20'},
+
+{id:'c5-2', u:'c5', s:true,
+ q:'T1 영상에 대한 설명으로 옳은 것은?',
+ o:['물이 밝고 지방이 어둡다',
+    '지방이 밝고 물은 어둡다',
+    '출혈은 항상 검게 보인다',
+    'T1은 시정수와 무관하다',
+    'T1은 포도당 대사를 본다'],
+ a:1, h:'회복이 빠른 조직이 밝습니다.',
+ e:['T1은 RF 자극 후 회복 시간의 시정수. 지방은 T1이 짧아 밝고 물은 길어 어둡다.',
+    '물·부종이 밝은 것은 T2. T1은 “지방 기준”으로 외운다.'],
+ src:'암 5부 p.8~10'},
+
+{id:'c5-3', u:'c5', s:false,
+ q:'DCE MRI에서 조영제가 빨리 차고 빨리 빠지는(washout) 곡선의 의미는?',
+ o:['양성 경향이다',
+    '악성 의심 — 혈관 투과성이 높고 세포가 빽빽해 양방향 이동이 빠르다',
+    '염증이 없는 정상 조직이다',
+    '조영제를 넣지 않은 영상이다',
+    '림프관이 막혀 회수가 안 되는 상태만 뜻한다'],
+ a:1, h:'빨간색 곡선이 악성이라는 표현을 기억하세요.',
+ e:['washout=악성 의심. 조영증강은 새는 신생혈관과 림프관 눌림, washout은 투과성 증가로 양방향 이동이 빨라서.',
+    '지속증가는 양성 경향, 평탄은 중간.'],
+ src:'암 5부 p.11~12'},
+
+{id:'c5-4', u:'c5', s:true,
+ q:'조영제와 영상 선택에 대한 설명으로 옳은 것은?',
+ o:['MRA는 조영제를 넣고 T1을 본다',
+    'CT 조영제는 혈관을, MRI 조영제는 암 조직을 보기 위한 것이고 MRA는 무조영(TOF)이다',
+    'MRI 조영제는 뇌졸중 진단에 필수다',
+    'PET은 해부학적 영상이라 단독으로 촬영한다',
+    '초음파는 암을 확정 진단한다'],
+ a:1, h:'교수님이 교안 오류를 직접 정정한 부분입니다.',
+ e:['교수님이 “MRA는 조영제 안 넣고”라고 정정. CT 조영제=혈관, MRI 조영제=암 조직이며 뇌졸중에는 의미가 적다.',
+    'PET은 기능 영상 → PET-CT/MRI로 위치 보완. 초음파는 확정이 아니라 의심+생검 유도.'],
+ src:'암 5부 p.13~20 · 교수 정정 43:30'},
+
+/* ---------------- 암 5부-1 (4) ---------------- */
+{id:'c51-1', u:'c51', s:true,
+ q:'Bovie와 LigaSure의 비교로 옳은 것은?',
+ o:['Bovie는 바이폴라로 7mm까지 폐쇄한다',
+    'LigaSure는 모노폴라로 100°C 이상에서 자른다',
+    'Bovie는 모노폴라로 100°C 이상에서 자르고 2mm까지, LigaSure는 지능형 바이폴라로 100°C 미만에서 7mm까지 폐쇄한다',
+    'LigaSure가 온도가 더 높고 열손상이 넓다',
+    '둘 다 초음파 진동을 쓴다'],
+ a:2, h:'자르는 전용과 묶는 전용, 그리고 2mm/7mm.',
+ e:['Bovie=자르는 전용(수분 기화·빠름·열손상 넓음·2mm), LigaSure=묶는 전용(압력+임피던스 피드백·100°C 미만·7mm·열손상 1~2mm).',
+    '온도와 폐쇄력 숫자를 뒤집는 선지가 단골.'],
+ src:'암 5부-1 p.13~15'},
+
+{id:'c51-2', u:'c51', s:true,
+ q:'Harmonic Scalpel에 대한 설명으로 옳은 것은?',
+ o:['RF 전류로 세포를 태운다',
+    '55.5kHz 초음파 진동의 기계적 절삭과 마찰열(60~80°C)로 자르며 지혈한다',
+    'CUSA처럼 실질만 선택적으로 파쇄한다',
+    '공동현상(캐비테이션)을 쓰지 않는다',
+    '묶는(결찰) 전용 기기다'],
+ a:1, h:'RF가 아니라 초음파, 그리고 절단 중심.',
+ e:['초음파 진동+마찰열로 단백 변성(60~80°C)과 기계적 절삭을 동시에, 절단에 더 치중. 캐비테이션이 절삭을 돕는다(RF에는 없음).',
+    '선택적 파쇄는 CUSA, 결찰 전용은 LigaSure.'],
+ src:'암 5부-1 p.16~22'},
+
+{id:'c51-3', u:'c51', s:false,
+ q:'CUSA가 종양은 제거하고 혈관·신경은 보존하는 이유는?',
+ o:['열로 단백질을 응고시켜 단단한 조직만 남기기 때문',
+    '캐비테이션으로 수분이 많은 실질은 파쇄·흡인되지만 콜라겐이 풍부한 혈관·신경은 파쇄되지 않기 때문',
+    'RF 전류가 혈관을 피해 흐르기 때문',
+    '아르곤 가스가 신경을 보호하기 때문',
+    '레이저가 실질만 선택적으로 태우기 때문'],
+ a:1, h:'젤리는 부서지고 고무줄은 튕겨 나간다.',
+ e:['초음파 기포가 터지는 힘으로 수분 많은 실질만 파쇄·흡인하고, 콜라겐이 풍부한 혈관·신경은 탄성이 있어 보존된다.',
+    '“CUSA는 모든 조직을 파쇄한다”가 대표 오답.'],
+ src:'암 5부-1 p.23~26'},
+
+{id:'c51-4', u:'c51', s:true,
+ q:'APC(아르곤 플라즈마 응고)의 자동 경로 탐색 원리로 옳은 것은?',
+ o:['탄화된 부위가 저항이 낮아 아크가 그쪽으로 몰린다',
+    '아크는 저항이 낮은 젖은(지혈 안 된) 부위로 흘러 과소작을 줄인다',
+    '전극이 조직에 직접 접촉해야만 지혈된다',
+    '플라즈마는 연소 반응이라 조직을 태워 없앤다',
+    'APC의 목적은 깊은 천공을 만드는 것이다'],
+ a:1, h:'전류는 저항이 낮은 쪽으로 흐릅니다.',
+ e:['탄 곳은 이온이 적어 저항이 높고, 지혈이 안 된 부위는 수분·혈액이 많아 저항이 낮다 → 아크가 스스로 이동한다.',
+    '비접촉·표면 응고(1~3mm)·천공 위험이 낮다.'],
+ src:'암 5부-1 p.27~29 · 대본 1:41:53'},
+
+/* ---------------- 암 5부-2 (4) ---------------- */
+{id:'c52-1', u:'c52', s:true,
+ q:'LINAC과 진단용 X-ray의 차이로 옳은 것은?',
+ o:['LINAC은 X선을 직접 가속하고, 진단 X-ray는 전자를 가속한다',
+    'LINAC은 전자를 더 높은 전압(MV)으로 가속해 더 센 X선을 만들고, 진단용은 kV로 영상을 얻는다',
+    '둘 다 같은 kV 대역을 쓴다',
+    'LINAC은 ALARA 원칙으로 최소 선량만 쓴다',
+    'LINAC의 빔은 단순 collimator로만 성형한다'],
+ a:1, h:'가속되는 것은 전자, 그리고 kV와 MV는 1,000배 차이.',
+ e:['가속하는 것은 전자이고 X선은 Anode 충돌에서 생성된다. kV→MV는 10의 3승=1,000배.',
+    'ALARA는 진단, MLC(다엽 콜리메이터)는 치료의 빔 성형.'],
+ src:'암 5부-2 p.4~6 · 대본 14:50'},
+
+{id:'c52-2', u:'c52', s:true,
+ q:'CyberKnife에 대한 설명으로 옳은 것은?',
+ o:['LINAC과 원리가 다른 새 방사선원을 쓴다',
+    'LINAC을 로봇팔에 붙여 호흡에 동조해 추적하고 여러 각도의 빔을 중첩하며, 고선량 소분할(1~5회)한다',
+    '저선량 다분할로 20~30회 치료한다',
+    '보험이 대부분 적용되어 LINAC보다 저렴하다',
+    '치료 시간이 LINAC보다 짧다'],
+ a:1, h:'로봇팔이 필요한 이유 두 가지를 떠올려 보세요.',
+ e:['로봇팔의 목적 2개=호흡 추적과 다각도 중첩이고, 대가는 긴 치료시간. 1회 30~90분·1~5회·약 1mm.',
+    'LINAC이 대부분 보험(환자 본인 5%), CyberKnife는 일부 적응증만.'],
+ src:'암 5부-2 p.7~8 · 대본 20:52'},
+
+{id:'c52-3', u:'c52', s:true,
+ q:'Bragg peak와 SOBP에 대한 설명으로 옳은 것은?',
+ o:['Bragg peak는 입자가 출발할 때 에너지가 최대가 되는 현상이다',
+    '입자는 멈추기 직전 에너지를 폭발적으로 방출하고 뒤편에는 거의 주지 않으며, SOBP는 에너지를 조절해 peak를 넓게 펼친 것이다',
+    'SOBP는 peak를 한 점에 모으는 기술이다',
+    '중입자는 양성자보다 RBE가 낮다',
+    '입자 치료는 출구에서 에너지가 가장 크다'],
+ a:1, h:'“멈추기 직전”과 “걸치도록”.',
+ e:['peak는 멈추기 직전에 생기고 그 뒤는 0에 가까워져 뒤편을 보호한다. SOBP는 여러 에너지로 peak를 겹치게 한 것.',
+    '중입자 RBE 2~3 > 양성자 1.1이고 peak도 더 높다(필기 “효과는 중이온이 더 높다”).'],
+ src:'암 5부-2 p.9~13'},
+
+{id:'c52-4', u:'c52', s:true,
+ q:'RFA와 IRE의 차이로 옳은 것은?',
+ o:['둘 다 열을 내어 세포를 태운다',
+    'RFA는 연속 전류로 마찰열을 내고, IRE는 70~90 µs 고전압 펄스로 세포막에 나노 구멍을 만들어 비열적으로 세포를 죽인다',
+    'IRE는 열을 이용하므로 혈관·신경이 함께 손상된다',
+    'RFA는 완전 비침습이고 HIFU가 최소침습이다',
+    'IRE는 전압이 낮을수록 비가역적이다'],
+ a:1, h:'같은 전기, 다른 목적 — 열이냐 구멍이냐.',
+ e:['RFA=열(수십~수백 V·연속·마찰열), IRE=구멍(수백~수천 V·70~90 µs 펄스·비열적·혈관·신경 보존).',
+    '낮은 전압은 가역(구멍이 닫혀 약물 전달), 높은 전압이 비가역. RFA가 바늘을 쓰는 최소침습.'],
+ src:'암 5부-2 p.17~18 · 대본 11:48'},
+
+/* ---------------- 암 6부 (2) ---------------- */
+{id:'c6-1', u:'c6', s:true,
+ q:'CAR-T 치료의 건강보험 적용 조건으로 옳은 것은?',
+ o:['고형암의 1차 치료로 쓴다',
+    'CD19 양성 B세포 질환이면서 2차 이상 치료에 실패한 재발·불응 단계에서 쓴다',
+    'NK세포와 반드시 병용해야 한다',
+    'DC 치료를 먼저 받은 뒤에만 쓴다',
+    '모든 고형암 4기 환자에게 쓴다'],
+ a:1, h:'혈액암 전용, 그리고 치료 단계가 있습니다.',
+ e:['CD19 양성 B세포 질환 + 2차 이상 실패 후(3차 치료 단계). 즉 혈액암 전용이다.',
+    '고형암 1차 치료로 쓰지 않는다.'],
+ src:'암 6부 p.12'},
+
+{id:'c6-2', u:'c6', s:false,
+ q:'6부 네 치료의 안전성과 효과에 대한 설명으로 옳은 것은?',
+ o:['안전성과 효과는 비례한다',
+    'DC는 안전하지만 효과가 낮고, CAR-T는 정확하고 강하지만 안전성이 낮다',
+    'NK는 자기 것만 쓸 수 있다',
+    '바이러스 치료는 정상세포도 파괴한다',
+    'CAR-T가 가장 안전하다'],
+ a:1, h:'효과가 강해질수록 무엇을 잃는가.',
+ e:['효과가 강해질수록 안전성과 비용 부담이 커진다(안전성↑ → 효과↓).',
+    'NK는 MHC 발현이 낮아 동종 사용 가능, 바이러스는 정상세포가 사이토카인으로 저항한다.'],
+ src:'암 6부 p.3~13'}
+];
+
+/* 선지 순서를 문항마다 고정하되, 정답 위치가 한쪽에 몰리지 않게 고르게 분산한다.
+   (새로고침해도 같은 순서 — 저장된 풀이 기록이 어긋나지 않는다) */
+const TARGETS = [3,2,2,4,4,1,3,2,2,0,1,3,0,1,4,1,4,3,1,3,0,0,2,3,1,2,0,0,4,4,0,2,1,4,3];
+QUESTIONS.forEach((q, i)=>{
+  const t = TARGETS[i];
+  if(t === undefined) return;
+  const src = q.o.slice();
+  const others = [0,1,2,3,4].filter(k=>k !== q.a);
+  let seed = (i + 1) * 7919;
+  const rnd = ()=>{ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  for(let k = others.length - 1; k > 0; k--){
+    const j = Math.floor(rnd() * (k + 1));
+    const tmp = others[k]; others[k] = others[j]; others[j] = tmp;
+  }
+  const ord = others.slice();
+  ord.splice(t, 0, q.a);
+  q.o = ord.map(k=>src[k]);
+  q.a = t;
+});
+
+const KEY = 'diseaseDeviceQuiz.v1';
+const LETTERS = ['①','②','③','④','⑤'];
+let store = {ans:{}, unit:'all', idx:0, mode:'normal', star:false};
+let hintOpen = {};
+
+function qk(q){ return q.id; }
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){ const p = JSON.parse(raw); if(p && typeof p === 'object'){ store = Object.assign(store, p); } }
+  }catch(e){}
+  if(!store.ans || typeof store.ans !== 'object') store.ans = {};
+  if(!UNITS.some(x=>x.id===store.unit)) store.unit = 'all';
+  if(typeof store.idx !== 'number' || store.idx < 0) store.idx = 0;
+  if(store.mode !== 'wrong') store.mode = 'normal';
+  store.star = !!store.star;
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+
+function pool(){ return store.star ? QUESTIONS.filter(q=>q.s) : QUESTIONS; }
+
+function list(){
+  const base = pool();
+  if(store.mode === 'wrong'){
+    return base.filter(q=>{ const a = store.ans[qk(q)]; return a !== undefined && a !== q.a; });
+  }
+  if(store.unit === 'all') return base;
+  return base.filter(q=>q.u === store.unit);
+}
+
+function stats(){
+  const base = pool();
+  let done = 0, right = 0, wrong = 0;
+  base.forEach(q=>{
+    const a = store.ans[qk(q)];
+    if(a === undefined) return;
+    done++; if(a === q.a) right++; else wrong++;
+  });
+  return {done, right, wrong, total: base.length, rate: done ? Math.round(right/done*100) : null};
+}
+
+function unitName(id){ const u = UNITS.find(x=>x.id===id); return u ? u.name : '전체'; }
+
+function renderChips(){
+  const wrap = document.getElementById('chips');
+  wrap.innerHTML = '';
+  UNITS.forEach(u=>{
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip' + (store.mode === 'normal' && !store.star && store.unit === u.id ? ' on' : '');
+    const n = u.id === 'all' ? pool().length : pool().filter(q=>q.u === u.id).length;
+    b.textContent = u.name + (n ? ' ' + n : '');
+    b.onclick = ()=>{ store.mode = 'normal'; store.star = false; store.unit = u.id; store.idx = 0; save(); render(); };
+    wrap.appendChild(b);
+  });
+  const sb = document.createElement('button');
+  sb.type = 'button';
+  sb.className = 'chip' + (store.mode === 'normal' && store.star ? ' starOn' : '');
+  sb.textContent = '★ 표시만 ' + QUESTIONS.filter(q=>q.s).length;
+  sb.onclick = ()=>{ store.mode = 'normal'; store.star = true; store.unit = 'all'; store.idx = 0; save(); render(); };
+  wrap.appendChild(sb);
+
+  const wrongCount = QUESTIONS.filter(q=>{ const a = store.ans[qk(q)]; return a !== undefined && a !== q.a; }).length;
+  const wb = document.createElement('button');
+  wb.type = 'button';
+  wb.className = 'chip' + (store.mode === 'wrong' ? ' on' : '');
+  wb.textContent = '틀린 문제만' + (wrongCount ? ' ' + wrongCount : '');
+  wb.onclick = ()=>{ store.mode = 'wrong'; store.star = false; store.idx = 0; save(); render(); };
+  wrap.appendChild(wb);
+}
+
+function renderStats(){
+  const s = stats();
+  document.getElementById('statDone').textContent = s.done;
+  document.getElementById('statTotal').textContent = s.total;
+  document.getElementById('statRight').textContent = s.right;
+  document.getElementById('statWrong').textContent = s.wrong;
+  document.getElementById('statRate').textContent = s.rate === null ? '-' : s.rate + '%';
+  document.getElementById('barFill').style.width = (s.total ? (s.done/s.total*100) : 0) + '%';
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 1500);
+}
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function render(){
+  renderChips(); renderStats();
+  const app = document.getElementById('app');
+  const items = list();
+
+  if(!items.length){
+    if(store.mode === 'wrong'){
+      app.innerHTML = '<div class="card done"><div class="big">🎉</div><div class="msg"><b>틀린 문제가 없습니다.</b><br>모든 문항을 맞혔거나 아직 풀지 않았습니다.</div><div class="btns"><button class="btn" id="goAll" type="button">전체 문제 풀기</button></div></div>';
+      document.getElementById('goAll').onclick = ()=>{ store.mode = 'normal'; store.unit = 'all'; store.star = false; store.idx = 0; save(); render(); };
+      return;
+    }
+    app.innerHTML = '<div class="card done"><div class="msg">이 범위에 문항이 없습니다.</div></div>';
+    return;
+  }
+
+  if(store.idx >= items.length) store.idx = items.length - 1;
+  if(store.idx < 0) store.idx = 0;
+
+  const q = items[store.idx];
+  const key = qk(q);
+  const picked = store.ans[key];
+  const answered = picked !== undefined;
+  const correct = answered && picked === q.a;
+
+  let html = '<div class="card">';
+  html += '<div class="qmeta"><span class="pill">' + esc(unitName(q.u)) + '</span>';
+  html += '<span>' + (store.idx + 1) + ' / ' + items.length + '</span>';
+  if(q.s) html += '<span class="star">★ 중요</span>';
+  if(store.mode === 'wrong') html += '<span class="pill" style="background:#fdecec;color:#a12727">오답 복습</span>';
+  html += '</div>';
+  html += '<div class="qtext">' + esc(q.q) + '</div>';
+
+  q.o.forEach((opt,k)=>{
+    let cls = 'opt';
+    if(answered){
+      if(k === q.a) cls += ' correct';
+      else if(k === picked) cls += ' wrong';
+      else cls += ' dim';
+    }
+    html += '<button class="' + cls + '" type="button" data-k="' + k + '"' + (answered ? ' disabled' : '') + '><span class="num">' + LETTERS[k] + '</span><span>' + esc(opt) + '</span></button>';
+  });
+
+  if(!answered){
+    html += '<div class="hintrow">';
+    if(hintOpen[key]){
+      html += '<div class="hintbox"><b>힌트</b> · ' + esc(q.h) + '</div>';
+    }else{
+      html += '<button class="hintBtn" id="hintBtn" type="button">힌트 보기</button>';
+    }
+    html += '</div>';
+  }
+
+  if(answered){
+    html += '<div class="exp show ' + (correct ? 'ok' : 'no') + '">';
+    html += '<div class="t">' + (correct ? '정답입니다' : '아쉽습니다 — 정답은 ' + LETTERS[q.a] + '번') + '</div>';
+    html += '<div class="step"><span class="k">왜</span>' + esc(q.e[0]) + '</div>';
+    html += '<div class="step"><span class="k warn">함정</span>' + esc(q.e[1]) + '</div>';
+    html += '<div class="src">근거 · ' + esc(q.src) + '</div>';
+    html += '</div>';
+  }
+
+  const last = store.idx === items.length - 1;
+  html += '<div class="navrow">';
+  html += '<button class="btn ghost" id="prevBtn" type="button"' + (store.idx === 0 ? ' disabled' : '') + '>이전</button>';
+  html += '<button class="btn" id="nextBtn" type="button">' + (last ? '결과 보기' : '다음 문제') + '</button>';
+  html += '</div>';
+  if(answered) html += '<div class="navrow"><button class="btn ghost wide" id="retryBtn" type="button">이 문제 다시 풀기</button></div>';
+  html += '</div>';
+  app.innerHTML = html;
+
+  app.querySelectorAll('.opt').forEach(btn=>{
+    btn.onclick = ()=>{
+      const k = Number(btn.dataset.k);
+      if(store.ans[key] !== undefined) return;
+      store.ans[key] = k; save(); render();
+      if(k === q.a) toast('정답!');
+    };
+  });
+  const hb = document.getElementById('hintBtn');
+  if(hb) hb.onclick = ()=>{ hintOpen[key] = true; render(); };
+  const prev = document.getElementById('prevBtn');
+  if(prev) prev.onclick = ()=>{ if(store.idx > 0){ store.idx--; save(); render(); window.scrollTo({top:0,behavior:'smooth'}); } };
+  document.getElementById('nextBtn').onclick = ()=>{
+    if(store.idx === items.length - 1){ showResult(items); }
+    else { store.idx++; save(); render(); window.scrollTo({top:0,behavior:'smooth'}); }
+  };
+  const rt = document.getElementById('retryBtn');
+  if(rt) rt.onclick = ()=>{ delete store.ans[key]; save(); render(); };
+}
+
+function showResult(items){
+  const app = document.getElementById('app');
+  let right = 0, done = 0;
+  items.forEach(q=>{
+    const a = store.ans[qk(q)];
+    if(a !== undefined){ done++; if(a === q.a) right++; }
+  });
+  const rate = done ? Math.round(right/done*100) : 0;
+  const wrong = items.filter(q=>{ const a = store.ans[qk(q)]; return a !== undefined && a !== q.a; }).length;
+  const words = rate >= 90 ? '완벽에 가깝습니다. 시험장에서도 이 감각 그대로 가세요.'
+    : rate >= 70 ? '합격권입니다. 틀린 문항만 다시 풀면 충분합니다.'
+    : '아직 여유가 있습니다. 틀린 문제 다시 풀기 → 요약본 해당 장 순서로 보세요.';
+  app.innerHTML = '<div class="card done"><div class="big">' + rate + '%</div>'
+    + '<div class="msg">' + items.length + '문항 중 <b>' + right + '문항</b> 정답 (푼 문항 ' + done + '개)<br>' + words + '</div>'
+    + '<div class="btns">'
+    + (wrong ? '<button class="btn" id="wrongBtn" type="button">틀린 문제 다시 풀기 (' + wrong + ')</button>' : '')
+    + '<button class="btn ghost" id="againBtn" type="button">이 범위 처음부터</button>'
+    + '<button class="btn ghost" id="allBtn" type="button">전체 문제로</button>'
+    + '</div></div>';
+  const wb = document.getElementById('wrongBtn');
+  if(wb) wb.onclick = ()=>{ store.mode = 'wrong'; store.star = false; store.idx = 0; save(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
+  document.getElementById('againBtn').onclick = ()=>{ store.mode = 'normal'; store.idx = 0; save(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
+  document.getElementById('allBtn').onclick = ()=>{ store.mode = 'normal'; store.unit = 'all'; store.star = false; store.idx = 0; save(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
+}
+
+document.getElementById('resetBtn').onclick = ()=>{
+  if(!confirm('저장된 풀이 기록을 모두 지울까요?')) return;
+  store = {ans:{}, unit:'all', idx:0, mode:'normal', star:false};
+  hintOpen = {};
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  render(); toast('기록을 지웠습니다');
+};
+
+document.addEventListener('keydown', (e)=>{
+  if(e.key >= '1' && e.key <= '5'){
+    const btns = document.querySelectorAll('.opt:not([disabled])');
+    const k = Number(e.key) - 1;
+    if(btns[k]) btns[k].click();
+  }
+  if(e.key === 'ArrowRight'){ const n = document.getElementById('nextBtn'); if(n) n.click(); }
+  if(e.key === 'ArrowLeft'){ const p = document.getElementById('prevBtn'); if(p && !p.disabled) p.click(); }
+});
+
+load(); render();
+</script>
+</body>
+</html>
